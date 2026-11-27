@@ -15,6 +15,8 @@ jobs:
       CC: ${{ matrix.compiler }}
     steps:
       - uses: actions/checkout@v4
+      - name: Make scripts executable
+        run: chmod +x tools/*.sh
       - name: Install Clang
         if: matrix.compiler == 'clang'
         run: sudo apt-get update && sudo apt-get install -y clang
@@ -54,6 +56,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y clang
+      - name: Make scripts executable
+        run: chmod +x tools/*.sh
       - name: ASan and UBSan
         run: |
           ./tools/build.sh debug
@@ -68,6 +72,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install C11/POSIX toolchain
         run: apt-get update && apt-get install -y gcc libc6-dev
+      - name: Make scripts executable
+        run: chmod +x tools/*.sh
       - name: Azure Linux-compatible build and tests
         run: |
           ./tools/build.sh debug

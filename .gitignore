@@ -126,3 +126,4 @@ $RECYCLE.BIN/
 *.swp
 *.swo
 patch.diff
+*.html
