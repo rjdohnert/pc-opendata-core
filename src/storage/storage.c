@@ -1376,11 +1376,13 @@ bool index_restore_file(Database *db) {
         char name[MAX_IDENT_LEN] = {0};
         valid =
             reader_u8(&reader, &name_length) &&
-            name_length > 0 && name_length < MAX_IDENT_LEN &&
+            name_length > 0 && name_length < sizeof(name) &&
             reader_take(&reader, (unsigned char *)name, name_length) &&
             reader_u8(&reader, &virtual_type) &&
             reader_u32(&reader, &row_count);
-        name[name_length] = '\0';
+        if (valid) {
+            name[name_length] = '\0';
+        }
         Table *table = valid ? db_find_table(db, name) : NULL;
         valid = valid && table != NULL &&
                 virtual_type == table->virtual_type &&
