@@ -1,0 +1,128 @@
+# ==============================================================================
+# PC/OpenData Core - Git Ignore Rules
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Build Outputs and Intermediate Objects
+# ------------------------------------------------------------------------------
+build/
+build-*/
+out/
+release-objects/
+*.o
+*.obj
+*.d
+
+# ------------------------------------------------------------------------------
+# Compiled Binaries and Static/Shared Libraries
+# ------------------------------------------------------------------------------
+bin/
+*.exe
+*.out
+*.app
+*.lib
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+
+# Debugging symbols and linker artifacts
+*.pdb
+*.ilk
+*.exp
+*.map
+*.idb
+
+# ------------------------------------------------------------------------------
+# PC/OpenData Database Files, WAL, and Lock Artifacts
+# ------------------------------------------------------------------------------
+*.pod
+*.pod.wal
+*.pod.idx
+*.pod.lock
+*.pod.tmp
+master.pod*
+example.pod*
+
+# ------------------------------------------------------------------------------
+# Distribution Packages and Release Archives
+# ------------------------------------------------------------------------------
+dist/
+Linux/RPMS/
+rpmbuild/
+*.zip
+*.tar
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.rpm
+*.srpm
+*.deb
+
+# ------------------------------------------------------------------------------
+# CMake Generated Files (when configured in-source)
+# ------------------------------------------------------------------------------
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+Makefile.cmake
+compile_commands.json
+
+# ------------------------------------------------------------------------------
+# WebAssembly / Emscripten Build Outputs
+# ------------------------------------------------------------------------------
+*.wasm
+*.js.mem
+
+# ------------------------------------------------------------------------------
+# IDE, Editor, and Toolchain Configurations
+# ------------------------------------------------------------------------------
+.vs/
+.idea/
+.cache/
+.clangd/
+*.suo
+*.user
+*.userosv
+*.sln.docstates
+
+# Preserve curated VS Code task definitions, ignore user state
+.vscode/*
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/settings.json
+
+# ------------------------------------------------------------------------------
+# Operating System Artifacts
+# ------------------------------------------------------------------------------
+# Windows
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+*~
+.directory
+
+# ------------------------------------------------------------------------------
+# Temporary Files and Logs
+# ------------------------------------------------------------------------------
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+patch.diff
